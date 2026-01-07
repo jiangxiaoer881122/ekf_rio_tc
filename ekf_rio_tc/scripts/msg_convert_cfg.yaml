@@ -1,0 +1,79 @@
+profiles:
+  coloradar:
+    force_frame_id: awr1843aop
+    force_imu_frame_id: bmi088
+
+    tgt_fields:
+      - {name: x, datatype: float32}
+      - {name: y, datatype: float32}
+      - {name: z, datatype: float32}
+      - {name: doppler, datatype: float32}
+      - {name: intensity, datatype: float32}
+      - {name: range, datatype: float32}
+
+    map:
+      x:       {from: x}
+      y:       {from: y}
+      z:       {from: z}
+      doppler: {from: doppler}
+      intensity: {from: intensity}
+      range:   {from: range_std, scale: 1.0}
+
+  snail_radar:
+    force_frame_id: radar
+    force_imu_frame_id: imu
+
+    tgt_fields:
+      - {name: x, datatype: float32}
+      - {name: y, datatype: float32}
+      - {name: z, datatype: float32}
+      - {name: doppler, datatype: float32}
+      - {name: intensity, datatype: float32}
+      - {name: range, datatype: float32}
+
+    map:
+      x:       {from: x}
+      y:       {from: y}
+      z:       {from: z}
+      doppler: {from: doppler}
+      intensity: {from: intensity}
+      range:   {default: 0.0}
+  msc:
+    force_frame_id: radar
+    force_imu_frame_id: imu
+
+    tgt_fields:
+      - {name: x, datatype: float32}
+      - {name: y, datatype: float32}
+      - {name: z, datatype: float32}
+      - {name: doppler, datatype: float32}
+      - {name: intensity, datatype: float32}
+      - {name: range, datatype: float32}
+
+    map:
+      x:       {from: x}
+      y:       {from: y}
+      z:       {from: z}
+      doppler: {from: doppler}
+      intensity: {from: power}  # 对应 MSC 数据中的 "power" 字段
+      range:   {from: range}   # 对应 MSC 数据中的 "range" 字段
+
+  ntu:
+    force_frame_id: radar
+    force_imu_frame_id: imu
+
+    tgt_fields:
+      - {name: x, datatype: float32}
+      - {name: y, datatype: float32}
+      - {name: z, datatype: float32}
+      - {name: doppler, datatype: float32}
+      - {name: intensity, datatype: float32}
+      - {name: range, datatype: float32}
+
+    map:
+      x:         {from: x}
+      y:         {from: y}
+      z:         {from: z}
+      doppler:   {from: doppler}
+      intensity: {from: intensity}
+      range:     {from: range}

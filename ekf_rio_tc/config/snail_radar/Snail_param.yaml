@@ -1,0 +1,95 @@
+## Snail Radar Parameters for EKF-RIO-TC
+
+# General settings
+global_frame_id: "odom"         # Global frame
+body_frame_id: "imu"            # IMU frame
+radar_frame_id: "radar"         # Radar frame
+
+# Subscribers
+topic_imu: "/imu/data/snail"
+topic_baro_altimeter: "/sensor_platform/baro"
+topic_radar_scan: "/snail_radar"
+topic_radar_trigger: "/sensor_platform/radar/trigger"
+
+# Rosbag mode --> used by rosbag node
+republish_ground_truth: False
+topic_ground_truth_pose: "/ground_truth/pose"
+topic_ground_truth_twist: "/ground_truth/twist"
+topic_ground_truth_twist_body: "/ground_truth/twist_body"
+
+# KF Updates
+run_without_radar_trigger: True  # If False, use radar trigger for Kalman Filter
+invert_imu: False                # IMU inversion flag
+altimeter_update: False          # Whether to use barometer for altimeter update
+sigma_altimeter: 5.0             # Altimeter noise
+
+# Temporal calibration
+offset_delay: 0.0                # Delay in time (can be adjusted)
+t_d_0: 0.0                       # Initial time delay
+sigma_t_d: 0.05                  # Standard deviation of time delay
+noise_psd_t_d: 0.00001           # Power Spectral Density of time delay
+
+# Radar Measurement Model
+outlier_percentil_radar: 0.05    # Outlier rejection in radar measurements
+use_w: True                       # Weight radar measurements for Kalman Filter
+
+# Initialization
+T_init: 1                        # Initialization time in seconds
+calib_gyro: true                 # Whether to calibrate gyro
+g_n: 9.81                        # Gravity constant in m/s^2
+
+# Initial estimates (based on typical scenarios)
+p_IinG_x_0: 0
+p_IinG_y_0: 0
+p_IinG_z_0: 0
+
+v_IinG_x_0: 0
+v_IinG_y_0: 0
+v_IinG_z_0: 0
+
+q_ItoG_yaw_0_deg: 0             # Initial yaw angle in degrees
+
+b_a_x_0: 0
+b_a_y_0: 0
+b_a_z_0: 0
+
+b_g_x_0_deg: 0
+b_g_y_0_deg: 0
+b_g_z_0_deg: 0
+
+b_alt_0: 0
+
+# Initial uncertainty (covariances)
+sigma_p_IinG: 1.0
+sigma_v_IinG: 1.0
+sigma_q_ItoG_roll_pitch_0_deg: 5.0
+sigma_q_ItoG_yaw_0_deg: 5.0
+sigma_b_a: 0.02
+sigma_b_g_deg: 0.000003
+sigma_b_alt: 0.1
+
+# Radar frame uncertainty
+sigma_p_RinI_x: 0.01
+sigma_p_RinI_y: 0.01
+sigma_p_RinI_z: 0.01
+sigma_q_RtoI_roll_deg: 0.25
+sigma_q_RtoI_pitch_deg: 0.25
+sigma_q_RtoI_yaw_deg: 0.25
+
+# Noise PSDs (Power Spectral Density)
+noise_psd_a: 0.03   # Acceleration noise (m/s^2)
+noise_psd_g_deg: 0.2   # Gyroscope noise (degrees/sec)
+noise_psd_b_a: 0.00001  # Accelerometer bias noise
+noise_psd_b_g_deg: 0.00001  # Gyroscope bias noise
+noise_psd_b_alt: 0.000001  # Altimeter bias noise
+
+# Radar Ego Velocity Estimator
+min_dist: 0.1           # Min distance for valid radar detection
+max_dist: 300            # Max distance for valid radar detection
+min_db: 3              # Min SNR (dB)
+elevation_thresh_deg: 30  # Elevation threshold (degrees)
+azimuth_thresh_deg: 120    # Azimuth threshold (degrees)
+
+radar_velocity_correction_factor: 1.0  # Doppler velocity correction factor
+thresh_zero_velocity: 0.05  # Zero velocity threshold
+allowed_outlier_percentage: 0.25  # Max allowed outliers

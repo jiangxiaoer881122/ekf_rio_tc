@@ -12,7 +12,6 @@ Make sure the following are installed:
   cd ~/catkin_ws/src
   git clone https://github.com/catkin/catkin_simple.git
 ### Build and Run
-
 ```bash
 # Clone the repository and its submodules
 cd ~/catkin_ws/src

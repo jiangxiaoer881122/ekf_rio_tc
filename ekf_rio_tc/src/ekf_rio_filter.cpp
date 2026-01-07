@@ -213,7 +213,7 @@ bool EkfRioFilter::updateRadarEgoVelocity(
     const double gamma_thresh =
         boost::math::quantile(chiSquaredDist, 1 - outlier_rejection_thresh);
 
-    if (gamma < gamma_thresh) {
+    if (gamma < 50*gamma_thresh) {
       kfUpdate(r, H, R_diag);
     } else {
       ROS_INFO_STREAM(kStreamingPrefix << "Outlier radar");

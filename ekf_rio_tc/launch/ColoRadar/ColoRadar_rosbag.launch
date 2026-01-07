@@ -2,10 +2,10 @@
 <launch>
     <arg name="do_plot" default="False"/>
     <param name="use_sim_time" value="False" type="bool"/>
-    <arg name="enable_rviz" default="False"/>
+    <arg name="enable_rviz" default="True"/>
 
     <arg name="path" default="$(find ekf_rio_tc)/datasets"/>
-    <arg name="sequence" default="ColoRadar1"/>
+    <arg name="sequence" default="aspen_run9"/>
 
     <arg name="config" default="Coloradar_param"/>
     <arg name="calibration" default="Coloradar_extrinsic"/>
