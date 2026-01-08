@@ -7,7 +7,7 @@ PKG="ekf_rio_tc"
 LAUNCH_NAME="ColoRadar.launch"
 
 # 默认 bag 根目录（按你给的）
-DEFAULT_BAG_DIR="/home/lucas/jjl/ekf_rio_tc/src/EKF-RIO-TC/ekf_rio_tc/datasets/coloradar"
+DEFAULT_BAG_DIR="/home/lucas/jjl/data/datasets/coloradar"
 
 # 默认参数
 SEQUENCE="aspen_run9"

@@ -63,11 +63,33 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        base_radar_link:
+          Value: true
+        cascade_link:
+          Value: true
+        dca_link:
+          Value: true
+        gx5_link:
+          Value: true
         imu:
+          Value: true
+        imu_viz_link:
+          Value: true
+        map:
+          Value: true
+        motion_capture:
           Value: true
         odom:
           Value: true
+        os1_imu:
+          Value: true
+        os1_lidar:
+          Value: true
+        os1_sensor:
+          Value: true
         radar:
+          Value: true
+        radar_rig:
           Value: true
       Marker Alpha: 1
       Marker Scale: 2
@@ -76,10 +98,27 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
       Tree:
-        odom:
-          imu:
-            radar:
-              {}
+        map:
+          odom:
+            imu:
+              radar:
+                {}
+            imu_viz_link:
+              base_radar_link:
+                dca_link:
+                  {}
+              cascade_link:
+                {}
+              gx5_link:
+                {}
+              os1_sensor:
+                os1_imu:
+                  {}
+                os1_lidar:
+                  {}
+        motion_capture:
+          radar_rig:
+            {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -246,7 +285,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 275.88116455078125
+      Distance: 36.23428726196289
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -254,17 +293,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: -22.503211975097656
-        Y: 5.2330803871154785
-        Z: 44.10270690917969
-      Focal Shape Fixed Size: true
+        X: -1.9258477687835693
+        Y: 2.1039135456085205
+        Z: -0.0019528723787516356
+      Focal Shape Fixed Size: false
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: -0.019799072295427322
+      Pitch: 1.5697963237762451
       Target Frame: radar
-      Yaw: 0.01319826114922762
+      Yaw: 1.6553975343704224
     Saved: ~
 Window Geometry:
   Displays:
